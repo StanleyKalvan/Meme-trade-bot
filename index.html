@@ -871,7 +871,7 @@ function initMenu(){
  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openScreen(b.dataset.go));
  document.querySelectorAll('[data-back]').forEach(b=>b.onclick=closeScreen);
  document.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{$('mode').value=b.dataset.use;saveSettings();refresh()});
- document.querySelectorAll('input,select,textarea').forEach(e=>e.addEventListener('change',()=>{saveSettings();refresh()}));
+ document.querySelectorAll('input,select,textarea').forEach(e=>{e.addEventListener('change',()=>{saveSettings();if(['key','cgkey','proxy','pumpKey'].includes(e.id))save();refresh()});if(['key','cgkey','proxy','pumpKey'].includes(e.id))e.addEventListener('input',save)});
  // queue delegation (safer than inline onclick with untrusted symbols)
  $('queue').addEventListener('click',e=>{
   const a=e.target.closest('[data-approve]');if(a)return approve(+a.dataset.approve);

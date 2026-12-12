@@ -235,7 +235,7 @@ let S=ls.getJSON('pna',{pos:{},cool:{},buys:[],seenATA:{}});
 let wallet=null,queue=[],timer=null,n=0,RUN=false,CONN=null,KPR=null,lastTick=0,UNI=null,sh=null;
 S.pos=S.pos||{};S.cool=S.cool||{};S.buys=S.buys||[];S.seenATA=S.seenATA||{};
 $('key').value=ls.get('pmk')||'';$('proxy').value=ls.get('pmpx')||'';$('cgkey').value=ls.get('pmcgk')||'';$('pumpKey').value=ls.get('pmpump')||'';
-const save=()=>{ls.set('pna',JSON.stringify(S));ls.set('pmk',$('key').value);ls.set('pmpx',$('proxy').value);ls.set('pmcgk',$('cgkey').value)};
+const save=()=>{ls.set('pna',JSON.stringify(S));ls.set('pmk',$('key').value);ls.set('pmpx',$('proxy').value);ls.set('pmcgk',$('cgkey').value);ls.set('pmpump',$('pumpKey').value)};
 let KEYBAD=false,CANDBAD=false; // KEYBAD: Jupiter answered 401/403; CANDBAD: Launch candle history unavailable
 const ERRRE=/error|failed|gave up|unexpected|HTTP \d|timeout|NETWORK|FAIL /i;
 const log=m=>{if(/^(scan:|rejected:|launch check|bottom check|proposal|DRY RUN|AUTO |PANIC|app was asleep|WARNING)/.test(m)||ERRRE.test(m)){S.hist=(S.hist||[]).concat([[Date.now(),m]]).slice(-600)}
